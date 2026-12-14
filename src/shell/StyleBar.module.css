@@ -1,0 +1,51 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  overflow-x: auto;
+  background: #26282c;
+  color: #fff;
+  font: 500 14px/1.2 system-ui, sans-serif;
+}
+.label {
+  flex: none;
+  margin-right: 8px;
+  color: #c3c6cc;
+}
+.bar button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bar button:hover {
+  background: #3d4046;
+}
+.bar button[aria-pressed='true'] {
+  background: #fff;
+  color: #26282c;
+}
+.bar button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+@media (max-width: 560px) {
+  .label {
+    display: none;
+  }
+  .bar {
+    justify-content: space-between;
+    gap: 0;
+    padding: 4px;
+    font-size: 13px;
+  }
+  .bar button {
+    padding: 0 8px;
+  }
+}

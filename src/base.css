@@ -1,0 +1,26 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+/* Each style fills whatever the style bar leaves. */
+#root > :last-child {
+  flex: 1;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  overflow-wrap: break-word;
+}
