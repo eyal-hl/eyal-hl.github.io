@@ -15,6 +15,8 @@ export interface Project {
   colors: { background: string; foreground: string }
   /** Line drawing: an SVG path on a 48 x 48 grid. */
   icon: string
+  /** Keeps it here but off the site. */
+  onHold?: boolean
 }
 
 /** A sentence made of plain text and links to projects. A link says the project's name unless it has its own text. */

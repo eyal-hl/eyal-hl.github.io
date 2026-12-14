@@ -20,6 +20,7 @@ export const projects: Project[] = [
   },
   {
     id: 'ramen-radar',
+    onHold: true, // until the redesign is done
     name: 'Ramen Radar',
     blurb: 'A personal guide to ramen in Givatayim and Tel Aviv, with notes on every bowl.',
     url: 'https://eyal-hl.github.io/ramen-radar/',
@@ -33,21 +34,5 @@ export const projects: Project[] = [
     url: 'https://eyal-hl.github.io/emojinator/',
     colors: { background: '#141414', foreground: '#ffb020' },
     icon: 'M12 6h24a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM17 18v3M31 18v3M15 29c4 6 14 6 18 0',
-  },
-  {
-    id: 'palhelper',
-    name: 'PalHelper',
-    blurb: 'A Palworld companion: find materials, plan breeding and design your base.',
-    url: 'https://eyal-hl.github.io/palHelper/',
-    colors: { background: '#26204d', foreground: '#d6ccff' },
-    icon: 'M24 5c9 0 15 14 15 23a15 15 0 0 1-30 0C9 19 15 5 24 5zM10 26l6-4 6 5 6-5 6 5 4-3',
-  },
-  {
-    id: 'minesweeper-solver',
-    name: 'Minesweeper Solver',
-    blurb: 'Give it a screenshot of your board and it shows how likely each square is to be a mine.',
-    url: 'https://eyal-hl.github.io/minesweeper-solver/',
-    colors: { background: '#123a4a', foreground: '#9ff0e0' },
-    icon: 'M6 6h36v36H6zM16 35h16M23 35V12l12 6.5L23 25',
   },
 ]

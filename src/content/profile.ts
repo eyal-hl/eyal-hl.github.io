@@ -7,17 +7,15 @@ export const profile = {
   domain: 'eyalhl.com',
 }
 
-export const intro = 'I build small web apps about the things I like: football, games and good ramen.'
+export const intro = 'I build small web apps about the things I like, mostly football.'
 
 export const introSentence: Sentence = [
   'I’m Eyal. I make ',
   { project: 'football-explorer', text: 'football games' },
   ', a ',
-  { project: 'ramen-radar', text: 'guide to ramen' },
-  ', a ',
+  { project: 'football-luck-table', text: 'table of lucky teams' },
+  ' and a ',
   { project: 'emojinator', text: 'machine for emoji' },
-  ' and a way to ',
-  { project: 'minesweeper-solver', text: 'stop losing at Minesweeper' },
   '.',
 ]
 

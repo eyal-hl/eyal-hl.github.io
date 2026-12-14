@@ -32,7 +32,8 @@ export interface Site {
  *                false for the published site: both are left out, along with any tab they leave empty.
  */
 export function buildSite(preview: boolean): Site {
-  const { labels, profile, intro, projects, skills, cvFile } = content
+  const { labels, profile, intro, skills, cvFile } = content
+  const projects = content.projects.filter((p) => !p.onHold)
 
   const read = (fact: Fact): string => (typeof fact === 'string' ? fact : preview ? `[${fact.blank}]` : '')
 
@@ -40,7 +41,7 @@ export function buildSite(preview: boolean): Site {
     sentence.map((part) => {
       if (typeof part === 'string') return { text: part }
       const project = projects.find((p) => p.id === part.project)
-      if (!project) throw new Error(`The content links to a project that doesn't exist: ${part.project}`)
+      if (!project) throw new Error(`The content links to a project that doesn't exist or is on hold: ${part.project}`)
       return { text: part.text ?? project.name, url: project.url }
     })
 
