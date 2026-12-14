@@ -14,7 +14,7 @@ export const projects: Project[] = [
     id: 'football-luck-table',
     name: 'Football Luck Table',
     blurb: 'Shows which teams had an easy run, by the form their opponents were in on the day.',
-    url: 'https://eyal-hl.github.io/football-luck-table/',
+    url: 'https://eyalhl.com/football-luck-table/',
     colors: { background: '#1d4ed8', foreground: '#ffffff' },
     icon: 'M24 24c-4-13-19-6-10 0-9 6 6 13 10 0 4 13 19 6 10 0 9-6-6-13-10 0M24 26c0 8 2 12 6 16',
   },
@@ -23,16 +23,32 @@ export const projects: Project[] = [
     onHold: true, // until the redesign is done
     name: 'Ramen Radar',
     blurb: 'A personal guide to ramen in Givatayim and Tel Aviv, with notes on every bowl.',
-    url: 'https://eyal-hl.github.io/ramen-radar/',
+    url: 'https://eyalhl.com/ramen-radar/',
     colors: { background: '#f7ead0', foreground: '#8f1d14' },
     icon: 'M6 24h36c0 10-6 16-12 18H18C12 40 6 34 6 24zM11 24c2-6 6-6 8 0M19 24c2-6 6-6 8 0M34 22L44 6M30 22L38 5',
+  },
+  {
+    id: 'red-light-rng',
+    name: 'Red Light RNG',
+    blurb:
+      'A phone app that treats my commute like a speedrun. I press start and put the phone in my pocket, and it times the trip between two saved places. Afterwards it shows my personal best, my fastest sections and how long I lost at red lights.',
+    colors: { background: '#111111', foreground: '#ff5147' },
+    icon: 'M18 5h12a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM24 10a4 4 0 1 0 .01 0M24 20a4 4 0 1 0 .01 0M24 30a4 4 0 1 0 .01 0',
   },
   {
     id: 'emojinator',
     name: 'Emojinator',
     blurb: 'Turns a word in Hebrew or English into a Slack emoji you can download.',
-    url: 'https://eyal-hl.github.io/emojinator/',
+    url: 'https://eyalhl.com/emojinator/',
     colors: { background: '#141414', foreground: '#ffb020' },
     icon: 'M12 6h24a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM17 18v3M31 18v3M15 29c4 6 14 6 18 0',
+  },
+  {
+    id: 'tipper',
+    name: 'Tipper',
+    blurb: 'A joke tip screen for your phone. Turn it sideways, then try to press No Tip.',
+    url: 'https://eyalhl.com/tipper/',
+    colors: { background: '#2f4047', foreground: '#d7e4ea' },
+    icon: 'M8 12h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4zM18.5 30.5l11-13M19 17a2 2 0 1 0 .01 0M29 27a2 2 0 1 0 .01 0',
   },
 ]

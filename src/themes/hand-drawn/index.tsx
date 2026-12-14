@@ -1,6 +1,6 @@
 import '@fontsource/caveat-brush/400.css'
 import '@fontsource-variable/nunito/wght.css'
-import { contactPart, Icon, MaybeLink, ownColors, Tabs, type ThemeProps } from '../shared'
+import { contactPart, Icon, MaybeLink, ownColors, ProjectCard, Tabs, type ThemeProps } from '../shared'
 import css from './style.module.css'
 
 export default function HandDrawn({ site, section }: ThemeProps) {
@@ -28,10 +28,10 @@ export default function HandDrawn({ site, section }: ThemeProps) {
             </div>
             <div className={`${css.paper} ${css.doodles}`}>
               {site.projects.map((p) => (
-                <a key={p.id} className={css.doodle} href={p.url}>
+                <ProjectCard key={p.id} project={p} className={css.doodle}>
                   <span><Icon project={p} size={92} strokeWidth={2} /></span>
                   {p.name}
-                </a>
+                </ProjectCard>
               ))}
             </div>
           </div>
@@ -47,11 +47,11 @@ export default function HandDrawn({ site, section }: ThemeProps) {
           <h1 className={css.title}>{labels.sections.projects}</h1>
           <div className={css.cards}>
             {site.projects.map((p) => (
-              <a key={p.id} className={`${css.card} ${css.project}`} href={p.url}>
+              <ProjectCard key={p.id} project={p} className={`${css.card} ${css.project}`}>
                 <span className={css.art} style={ownColors(p)}><Icon project={p} size={104} strokeWidth={2.2} /></span>
                 <strong>{p.name}</strong>
                 <span>{p.blurb}</span>
-              </a>
+              </ProjectCard>
             ))}
           </div>
         </main>

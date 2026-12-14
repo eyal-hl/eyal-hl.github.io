@@ -1,6 +1,6 @@
 import '@fontsource-variable/archivo/wdth.css'
 import { useState } from 'react'
-import { contactPart, Icon, MaybeLink, ownColors, SentenceText, Tabs, type ThemeProps } from '../shared'
+import { contactPart, Icon, MaybeLink, ownColors, ProjectCard, SentenceText, Tabs, type ThemeProps } from '../shared'
 import css from './style.module.css'
 
 export default function Neobrutalism({ site, section }: ThemeProps) {
@@ -39,13 +39,13 @@ export default function Neobrutalism({ site, section }: ThemeProps) {
           <h1 className={css.title}>{labels.sections.projects}</h1>
           <div className={css.projects}>
             {site.projects.map((p) => (
-              <a key={p.id} className={css.project} href={p.url}>
+              <ProjectCard key={p.id} project={p} className={css.project}>
                 <span className={css.art} style={ownColors(p)}><Icon project={p} size={112} strokeWidth={2.5} /></span>
                 <span className={css.projectText}>
                   <strong className={css.subtitle}>{p.name}</strong>
                   <span>{p.blurb}</span>
                 </span>
-              </a>
+              </ProjectCard>
             ))}
           </div>
         </main>

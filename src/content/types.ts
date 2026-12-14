@@ -10,7 +10,8 @@ export interface Project {
   id: string
   name: string
   blurb: string
-  url: string
+  /** Left out when there's nothing to open, like a phone app. The project is then shown without a link. */
+  url?: string
   /** The project's own colours, so it looks like itself in every style. */
   colors: { background: string; foreground: string }
   /** Line drawing: an SVG path on a 48 x 48 grid. */

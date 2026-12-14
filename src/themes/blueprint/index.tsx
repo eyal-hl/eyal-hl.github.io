@@ -2,7 +2,7 @@ import '@fontsource/barlow/400.css'
 import '@fontsource/barlow/600.css'
 import '@fontsource/barlow-condensed/600.css'
 import type { Project } from '../../content/types'
-import { contactPart, Icon, MaybeLink, Tabs, type ThemeProps } from '../shared'
+import { contactPart, Icon, MaybeLink, ProjectCard, Tabs, type ThemeProps } from '../shared'
 import css from './style.module.css'
 
 export default function Blueprint({ site, section }: ThemeProps) {
@@ -40,11 +40,11 @@ export default function Blueprint({ site, section }: ThemeProps) {
             <h1 className={css.title}>{labels.sections.projects}</h1>
             <div className={css.cells}>
               {site.projects.map((p) => (
-                <a key={p.id} className={css.cell} href={p.url}>
+                <ProjectCard key={p.id} project={p} className={css.cell}>
                   <span className={css.drawing}><Icon project={p} size={120} strokeWidth={0.9} /></span>
                   <strong>{p.name}</strong>
                   <span>{p.blurb}</span>
-                </a>
+                </ProjectCard>
               ))}
             </div>
           </main>
@@ -117,16 +117,19 @@ function Stack({ projects, description }: { projects: Project[]; description: st
     <svg className={css.stack} role="group" aria-label={description} viewBox={`0 0 640 ${height}`}>
       <path className={css.axis} d={`M${centre} 4V${height}`} />
       {/* Lowest first, so each sheet covers the one under it. */}
-      {sheets.reverse().map(({ project, y }) => (
-        <a key={project.id} href={project.url}>
-          <polygon points={`${centre},${y - halfHeight} ${right},${y} ${centre},${y + halfHeight} ${left},${y}`} />
-          <path d={`M${left} ${y}v7L${centre} ${y + halfHeight + 7}L${right} ${y + 7}v-7M${centre} ${y + halfHeight}v7`} />
-          <path transform={`matrix(1.9 .782 -1.9 .782 ${centre} ${y - 37.5})`} vectorEffect="non-scaling-stroke" d={project.icon} />
-          <path className={css.leader} d={`M${right - 14} ${y}H414`} />
-          <circle cx={right - 14} cy={y} r="3.5" />
-          <text x="424" y={y + 8}>{project.name}</text>
-        </a>
-      ))}
+      {sheets.reverse().map(({ project, y }) => {
+        const sheet = (
+          <>
+            <polygon points={`${centre},${y - halfHeight} ${right},${y} ${centre},${y + halfHeight} ${left},${y}`} />
+            <path d={`M${left} ${y}v7L${centre} ${y + halfHeight + 7}L${right} ${y + 7}v-7M${centre} ${y + halfHeight}v7`} />
+            <path transform={`matrix(1.9 .782 -1.9 .782 ${centre} ${y - 37.5})`} vectorEffect="non-scaling-stroke" d={project.icon} />
+            <path className={css.leader} d={`M${right - 14} ${y}H414`} />
+            <circle cx={right - 14} cy={y} r="3.5" />
+            <text x="424" y={y + 8}>{project.name}</text>
+          </>
+        )
+        return project.url ? <a key={project.id} href={project.url}>{sheet}</a> : <g key={project.id}>{sheet}</g>
+      })}
     </svg>
   )
 }

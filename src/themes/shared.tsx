@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '../content/types'
 import type { SectionId, Site, TextPart } from '../site/site'
 
@@ -17,6 +17,11 @@ export function Tabs({ site, section, className }: ThemeProps & { className?: st
       ))}
     </nav>
   )
+}
+
+/** A project's card: a link when there's something to open. */
+export function ProjectCard({ project, className, children }: { project: Project; className: string; children: ReactNode }) {
+  return project.url ? <a className={className} href={project.url}>{children}</a> : <div className={className}>{children}</div>
 }
 
 export function Icon({ project, size, strokeWidth }: { project: Project; size: number; strokeWidth: number }) {

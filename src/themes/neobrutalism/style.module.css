@@ -113,12 +113,12 @@ a.button,
     box-shadow 0.08s;
 }
 a.button:hover,
-.project:hover {
+a.project:hover {
   transform: translate(2px, 2px);
   box-shadow: 4px 4px 0 var(--ink);
 }
 a.button:active,
-.project:active {
+a.project:active {
   transform: translate(6px, 6px);
   box-shadow: 0 0 0 var(--ink);
 }
