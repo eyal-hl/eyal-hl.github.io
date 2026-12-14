@@ -67,7 +67,7 @@ export default function Neobrutalism({ site, section }: ThemeProps) {
             </div>
           ))}
           <div className={css.skills}>
-            <h2 className={css.subtitle}>{labels.builtWith}</h2>
+            <h2 className={css.subtitle}>{labels.skills}</h2>
             <ul>{site.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
           </div>
         </main>

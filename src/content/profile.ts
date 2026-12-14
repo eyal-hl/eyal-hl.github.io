@@ -23,7 +23,10 @@ export const introSentence: Sentence = [
 export const emojiCredit: Sentence = ['That’s ', { project: 'emojinator' }, ', one of my projects.']
 
 export const about: { id: string; text: Fact }[] = [
-  { id: 'bio', text: blank('Two or three sentences about you: what you do, where you are and what you’re into') },
+  {
+    id: 'bio',
+    text: 'I’m a senior full stack engineer at Connecteam, based in Tel Aviv. Before that I spent five years in Ofek 324, a software unit in the Israeli Air Force, where I started in infrastructure and ended up leading a team.',
+  },
   {
     id: 'why',
     text: 'Most of what I make starts with a question I can’t stop thinking about, like which team really had the easy fixtures.',
@@ -34,5 +37,5 @@ export const contact: ContactLink[] = [
   // For a real address: { id: 'email', label: 'name@example.com', url: 'mailto:name@example.com' }
   { id: 'email', label: blank('Your email') },
   { id: 'github', label: 'github.com/eyal-hl', url: 'https://github.com/eyal-hl' },
-  { id: 'linkedin', label: blank('Your LinkedIn') },
+  { id: 'linkedin', label: 'linkedin.com/in/eyal-hermoni-lahat', url: 'https://www.linkedin.com/in/eyal-hermoni-lahat/' },
 ]

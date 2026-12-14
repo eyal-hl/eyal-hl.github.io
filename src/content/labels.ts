@@ -15,7 +15,7 @@ export const labels = {
   contactText: 'Found a bug, know a good ramen place or want to work together? Write to me.',
   seeProjects: 'See my projects',
   downloadCv: 'Download CV',
-  builtWith: 'Built with',
+  skills: 'Skills',
   emojiPrompt: 'Type a word, get an emoji',
   stackDescription: 'My projects drawn as a stack of sheets, each labelled with its name',
   drawnBy: 'Drawn by',

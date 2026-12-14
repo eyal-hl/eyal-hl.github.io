@@ -67,7 +67,7 @@ export default function Blueprint({ site, section }: ThemeProps) {
                 </div>
               ))}
               <div className={css.job}>
-                <span>{labels.builtWith}</span>
+                <span>{labels.skills}</span>
                 <p>{site.skills.join(', ')}</p>
               </div>
             </div>

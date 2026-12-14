@@ -74,7 +74,7 @@ export default function HandDrawn({ site, section }: ThemeProps) {
               </div>
             ))}
             <div className={css.job}>
-              <span className={css.years}>{labels.builtWith}</span>
+              <span className={css.years}>{labels.skills}</span>
               <p>{site.skills.join(', ')}</p>
             </div>
           </div>

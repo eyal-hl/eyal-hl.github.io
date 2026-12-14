@@ -53,7 +53,7 @@ export default function MinimalSerif({ site, section }: ThemeProps) {
             </div>
           ))}
           <div className={css.job}>
-            <span className={css.quiet}>{labels.builtWith}</span>
+            <span className={css.quiet}>{labels.skills}</span>
             <p className={css.skills}>{site.skills.join(', ')}</p>
           </div>
         </main>
