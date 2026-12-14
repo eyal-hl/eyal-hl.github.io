@@ -28,6 +28,14 @@ export const projects: Project[] = [
     icon: 'M6 24h36c0 10-6 16-12 18H18C12 40 6 34 6 24zM11 24c2-6 6-6 8 0M19 24c2-6 6-6 8 0M34 22L44 6M30 22L38 5',
   },
   {
+    id: 'trip-expenses',
+    name: 'Trip Expenses',
+    blurb: 'Tracks who paid for what on a trip, in any currency, and works out who owes whom. Invite-only.',
+    url: 'https://expenses.eyalhl.com/',
+    colors: { background: '#ffc800', foreground: '#173a35' },
+    icon: 'M24 4v5M24 19v5M24 34v10M10 9h24l6 5-6 5H10zM38 24H14l-6 5 6 5h24z',
+  },
+  {
     id: 'red-light-rng',
     name: 'Red Light RNG',
     blurb:
