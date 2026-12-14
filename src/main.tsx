@@ -12,13 +12,13 @@ const site = buildSite(import.meta.env.DEV)
 
 function App() {
   const [style, pickStyle] = useStyle()
-  const section = useSection(site)
+  const { section, project } = useSection(site)
   const Theme = themes[style].component
   return (
     <>
       {showStyleSwitcher && <StyleBar label={site.labels.style} current={style} onPick={pickStyle} />}
       <Suspense>
-        <Theme site={site} section={section} />
+        <Theme site={site} section={section} project={project} />
       </Suspense>
     </>
   )

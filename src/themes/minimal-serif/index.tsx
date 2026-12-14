@@ -1,9 +1,9 @@
 import '@fontsource-variable/figtree/wght.css'
 import '@fontsource-variable/newsreader/opsz.css'
-import { contactPart, Icon, MaybeLink, ownColors, ProjectCard, SentenceText, Tabs, type ThemeProps } from '../shared'
+import { contactPart, Icon, MaybeLink, ownColors, ProjectCard, ProjectStory, SentenceText, Tabs, type ThemeProps } from '../shared'
 import css from './style.module.css'
 
-export default function MinimalSerif({ site, section }: ThemeProps) {
+export default function MinimalSerif({ site, section, project }: ThemeProps) {
   const { labels } = site
   return (
     <div className={css.page}>
@@ -26,7 +26,13 @@ export default function MinimalSerif({ site, section }: ThemeProps) {
         </main>
       )}
 
-      {section === 'projects' && (
+      {section === 'projects' && project && (
+        <main className={css.section}>
+          <ProjectStory site={site} project={project} title={css.title} subtitle={css.role} />
+        </main>
+      )}
+
+      {section === 'projects' && !project && (
         <main className={css.section}>
           <h1 className={css.title}>{labels.sections.projects}</h1>
           {site.projects.map((p) => (

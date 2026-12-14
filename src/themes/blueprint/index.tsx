@@ -2,10 +2,10 @@ import '@fontsource/barlow/400.css'
 import '@fontsource/barlow/600.css'
 import '@fontsource/barlow-condensed/600.css'
 import type { Project } from '../../content/types'
-import { contactPart, Icon, MaybeLink, ProjectCard, Tabs, type ThemeProps } from '../shared'
+import { contactPart, Icon, MaybeLink, ProjectCard, ProjectStory, Tabs, type ThemeProps } from '../shared'
 import css from './style.module.css'
 
-export default function Blueprint({ site, section }: ThemeProps) {
+export default function Blueprint({ site, section, project }: ThemeProps) {
   const { labels } = site
   return (
     <div className={css.page}>
@@ -35,7 +35,13 @@ export default function Blueprint({ site, section }: ThemeProps) {
           </main>
         )}
 
-        {section === 'projects' && (
+        {section === 'projects' && project && (
+          <main className={css.section}>
+            <ProjectStory site={site} project={project} title={css.title} subtitle={css.storyTitle} />
+          </main>
+        )}
+
+        {section === 'projects' && !project && (
           <main className={css.section}>
             <h1 className={css.title}>{labels.sections.projects}</h1>
             <div className={css.cells}>

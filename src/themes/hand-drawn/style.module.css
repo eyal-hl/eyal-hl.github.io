@@ -318,3 +318,7 @@ a.button:hover {
     transition: none;
   }
 }
+.storyTitle {
+  margin-bottom: 8px;
+  font: 400 31px/1.05 var(--brush);
+}

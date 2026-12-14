@@ -279,3 +279,7 @@
     font-size: 15px;
   }
 }
+.storyTitle {
+  margin-bottom: 8px;
+  font: 600 32px/1.05 var(--condensed);
+}

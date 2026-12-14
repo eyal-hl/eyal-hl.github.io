@@ -38,9 +38,39 @@ export const projects: Project[] = [
   {
     id: 'red-light-rng',
     name: 'Red Light RNG',
-    blurb:
-      'A phone app that treats my commute like a speedrun. I press start and put the phone in my pocket, and it times the trip between two saved places. Afterwards it shows my personal best, my fastest sections and how long I lost at red lights.',
+    blurb: 'A phone app that treats my commute like a speedrun, and shows how long I lose at red lights.',
     colors: { background: '#111111', foreground: '#ff5147' },
+    story: {
+      text: [
+        'I ride the same way to work on an electric scooter, over and over, so I built an app that treats it like a speedrun. Every trip is an attempt, and my fastest one is the time to beat.',
+        'RNG is what gamers call luck. Some days I’m on record pace and a traffic light decides otherwise, and I wanted to see exactly how much that costs me.',
+        'It’s an Android app made with React Native. There’s no account and no server, so everywhere I’ve been stays on my phone. It keeps every trip in full, so old trips get new stats as the app learns new tricks.',
+      ],
+      pictures: [
+        {
+          image: '/projects/red-light-rng/start.webp',
+          width: 824,
+          height: 1784,
+          title: 'Press start, then forget it',
+          caption: 'The phone stays in my pocket. The app notices when I leave home and when I get to work, so fumbling with the phone doesn’t count.',
+        },
+        {
+          image: '/projects/red-light-rng/trip.webp',
+          width: 824,
+          height: 1784,
+          title: 'See where the time went',
+          caption: 'Each trip is compared with my best one. On this one, waiting cost 119 seconds and riding slower only 10. Every step up in the chart is a stop.',
+        },
+        {
+          image: '/projects/red-light-rng/lights.webp',
+          width: 824,
+          height: 1784,
+          title: 'Find the worst lights',
+          caption: 'After enough trips, it knows which lights stop me most. The worst one here caught 19 trips out of 24.',
+        },
+      ],
+      note: 'The trips in these pictures are made up, on real streets in Barcelona.',
+    },
     icon: 'M18 5h12a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM24 10a4 4 0 1 0 .01 0M24 20a4 4 0 1 0 .01 0M24 30a4 4 0 1 0 .01 0',
   },
   {

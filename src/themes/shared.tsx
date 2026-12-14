@@ -1,10 +1,13 @@
 import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '../content/types'
 import type { SectionId, Site, TextPart } from '../site/site'
+import story from './story.module.css'
 
 export interface ThemeProps {
   site: Site
   section: SectionId
+  /** The project whose story is open, on the projects tab. */
+  project?: Project
 }
 
 export function Tabs({ site, section, className }: ThemeProps & { className?: string }) {
@@ -22,6 +25,31 @@ export function Tabs({ site, section, className }: ThemeProps & { className?: st
 /** A project's card: a link when there's something to open. */
 export function ProjectCard({ project, className, children }: { project: Project; className: string; children: ReactNode }) {
   return project.url ? <a className={className} href={project.url}>{children}</a> : <div className={className}>{children}</div>
+}
+
+/** A project's own page. The style supplies its heading looks, the rest takes on the style's font and colours. */
+export function ProjectStory({ site, project, title, subtitle }: { site: Site; project: Project; title: string; subtitle: string }) {
+  if (!project.story) return null
+  const { text, pictures, note } = project.story
+  return (
+    <>
+      <p className={story.back}><a href="#projects">{site.labels.backToProjects}</a></p>
+      <h1 className={title}>{project.name}</h1>
+      <div className={story.text}>{text.map((t) => <p key={t}>{t}</p>)}</div>
+      <div className={story.pictures}>
+        {pictures.map((p, i) => (
+          <figure key={i}>
+            <img src={p.image} width={p.width} height={p.height} alt="" />
+            <figcaption>
+              <h2 className={subtitle}>{p.title}</h2>
+              <p>{p.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {note && <p className={story.note}>{note}</p>}
+    </>
+  )
 }
 
 export function Icon({ project, size, strokeWidth }: { project: Project; size: number; strokeWidth: number }) {

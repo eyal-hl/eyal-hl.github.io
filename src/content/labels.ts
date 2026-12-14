@@ -14,6 +14,7 @@ export const labels = {
   contactHeading: 'Get in touch',
   contactText: 'Found a bug, know a good ramen place or want to work together? Write to me.',
   seeProjects: 'See my projects',
+  backToProjects: 'All projects',
   downloadCv: 'Download CV',
   skills: 'Skills',
   emojiPrompt: 'Type a word, get an emoji',

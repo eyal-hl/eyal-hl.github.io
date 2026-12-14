@@ -1,0 +1,36 @@
+.back {
+  margin-bottom: 20px;
+}
+.text {
+  display: grid;
+  gap: 1em;
+  max-width: 34em;
+  font-size: 19px;
+  line-height: 1.55;
+}
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 48px clamp(28px, 4vw, 56px);
+  margin-top: 56px;
+}
+.pictures img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-bottom: 22px;
+  border: 1px solid #555;
+  border-radius: 28px;
+}
+.pictures figure {
+  margin: 0;
+}
+.pictures figcaption {
+  max-width: 320px;
+  line-height: 1.5;
+}
+.note {
+  margin-top: 48px;
+  font-size: 15px;
+}

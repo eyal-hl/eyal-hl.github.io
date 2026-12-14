@@ -1,9 +1,9 @@
 import '@fontsource/caveat-brush/400.css'
 import '@fontsource-variable/nunito/wght.css'
-import { contactPart, Icon, MaybeLink, ownColors, ProjectCard, Tabs, type ThemeProps } from '../shared'
+import { contactPart, Icon, MaybeLink, ownColors, ProjectCard, ProjectStory, Tabs, type ThemeProps } from '../shared'
 import css from './style.module.css'
 
-export default function HandDrawn({ site, section }: ThemeProps) {
+export default function HandDrawn({ site, section, project }: ThemeProps) {
   const { labels } = site
   return (
     <div className={css.page}>
@@ -42,7 +42,15 @@ export default function HandDrawn({ site, section }: ThemeProps) {
         </main>
       )}
 
-      {section === 'projects' && (
+      {section === 'projects' && project && (
+        <main className={css.section}>
+          <div className={css.paper}>
+            <ProjectStory site={site} project={project} title={css.title} subtitle={css.storyTitle} />
+          </div>
+        </main>
+      )}
+
+      {section === 'projects' && !project && (
         <main className={css.section}>
           <h1 className={css.title}>{labels.sections.projects}</h1>
           <div className={css.cards}>

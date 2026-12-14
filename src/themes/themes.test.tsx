@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import * as content from '../content'
+import type { Project } from '../content/types'
 import { buildSite, type SectionId, type Site } from '../site/site'
 import { themes } from '.'
 import type { ThemeProps } from './shared'
@@ -21,20 +22,22 @@ it('tests every style in the switcher', () => {
 })
 
 describe.each(styles)('$id', ({ Theme }) => {
-  const draw = (site: Site, section: SectionId) => decode(renderToStaticMarkup(<Theme site={site} section={section} />))
+  const draw = (site: Site, section: SectionId, project?: Project) =>
+    decode(renderToStaticMarkup(<Theme site={site} section={section} project={project} />))
 
   it('has no words or links of its own', () => {
     // Swap every word and address for a marker. Anything else that shows up was written into the style.
     const keep = new Set(['id', 'icon', 'background', 'foreground'])
     const mask = (value: unknown, key = ''): unknown => {
-      if (typeof value === 'string') return keep.has(key) ? value : key === 'url' || key === 'cvFile' ? '/from-content' : '~'
+      if (typeof value === 'string') return keep.has(key) ? value : key === 'url' || key === 'image' || key === 'cvFile' ? '/from-content' : '~'
       if (Array.isArray(value)) return value.map((v) => mask(v, key))
       if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, mask(v, k)]))
       return value
     }
     const masked = mask(full) as Site
-    for (const section of sectionIds) {
-      const html = draw(masked, section)
+    const pages = [...sectionIds.map((section) => ({ section, project: undefined })), ...masked.projects.filter((p) => p.story).map((project) => ({ section: 'projects' as const, project }))]
+    for (const { section, project } of pages) {
+      const html = draw(masked, section, project)
       const attributes = [...html.matchAll(/\s(?:aria-label|alt|title|placeholder)="([^"]*)"/g)].map((m) => m[1])
       const words = html.replace(/<[^>]*>/g, ' ') + attributes.join(' ')
       expect(words.match(/\p{L}+/gu) ?? [], section).toEqual([])
@@ -55,6 +58,14 @@ describe.each(styles)('$id', ({ Theme }) => {
       const html = draw(full, section)
       for (const text of expected[section]) expect(html, section).toContain(text)
       for (const tab of full.sections) expect(html, section).toContain(`href="#${tab.id}"`)
+    }
+  })
+
+  it('shows the whole story of a project', () => {
+    for (const project of full.projects.filter((p) => p.story)) {
+      const html = draw(full, 'projects', project)
+      const { text, pictures, note } = project.story!
+      for (const t of [project.name, ...text, ...pictures.flatMap((p) => [p.image, p.title, p.caption]), note ?? '']) expect(html).toContain(t)
     }
   })
 

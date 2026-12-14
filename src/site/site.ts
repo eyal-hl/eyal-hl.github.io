@@ -33,7 +33,9 @@ export interface Site {
  */
 export function buildSite(preview: boolean): Site {
   const { labels, profile, intro, skills, cvFile } = content
-  const projects = content.projects.filter((p) => !p.onHold)
+  const projects = content.projects
+    .filter((p) => !p.onHold)
+    .map((p) => ({ ...p, url: p.url ?? (p.story && `#projects/${p.id}`) }))
 
   const read = (fact: Fact): string => (typeof fact === 'string' ? fact : preview ? `[${fact.blank}]` : '')
 
