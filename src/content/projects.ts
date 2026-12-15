@@ -20,11 +20,10 @@ export const projects: Project[] = [
   },
   {
     id: 'ramen-radar',
-    onHold: true, // until the redesign is done
     name: 'Ramen Radar',
-    blurb: 'A personal guide to ramen in Givatayim and Tel Aviv, with notes on every bowl.',
-    url: 'https://eyalhl.com/ramen-radar/',
-    colors: { background: '#f7ead0', foreground: '#8f1d14' },
+    blurb: 'Every ramen place my friends and I try around Tel Aviv, scored bowl by bowl, on a map.',
+    url: 'https://ramen.eyalhl.com/',
+    colors: { background: '#24308f', foreground: '#ffc02e' },
     icon: 'M6 24h36c0 10-6 16-12 18H18C12 40 6 34 6 24zM11 24c2-6 6-6 8 0M19 24c2-6 6-6 8 0M34 22L44 6M30 22L38 5',
   },
   {
