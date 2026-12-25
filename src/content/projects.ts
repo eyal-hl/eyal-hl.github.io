@@ -35,6 +35,14 @@ export const projects: Project[] = [
     icon: 'M24 4v5M24 19v5M24 34v10M10 9h24l6 5-6 5H10zM38 24H14l-6 5 6 5h24z',
   },
   {
+    id: 'scooter-or-car',
+    name: 'Scooter or Car?',
+    blurb: 'A daily guessing game: how long would a scooter, a car or a bus take on a real route in Israel? In Hebrew and English.',
+    url: 'https://scooter.eyalhl.com/',
+    colors: { background: '#d3124f', foreground: '#ffffff' },
+    icon: 'M12 34a4 4 0 1 0 .01 0M38 34a4 4 0 1 0 .01 0M16 38h14c0-5 3-7 6-8L31 8h-7',
+  },
+  {
     id: 'red-light-rng',
     name: 'Red Light RNG',
     blurb: 'A phone app that treats my commute like a speedrun, and shows how long I lose at red lights.',
